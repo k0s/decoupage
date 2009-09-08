@@ -1,5 +1,7 @@
 from fnmatch import fnmatch
 
+### abstract base classes for formatters
+
 class FormatterBase(object):
     """
     abstract base class if you want to use __init__ methods 
@@ -22,6 +24,9 @@ class FormatterBase(object):
         for key, default in defaults.items():
             if key not in self.kw:
                 self.kw[key] = default
+
+
+### formatters
 
 class Ignore(object):
     """ignore files of a certain pattern"""
