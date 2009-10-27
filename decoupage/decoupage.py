@@ -7,7 +7,7 @@ import os
 from genshi.builder import Markup
 from genshi.template import TemplateLoader
 from martini.config import ConfigMunger
-from paste.urlparser import StaticURLParser
+from paste.fileapp import FileApp
 from pkg_resources import resource_filename
 from pkg_resources import iter_entry_points
 from webob import Request, Response, exc
@@ -39,7 +39,7 @@ class Decoupage(object):
         assert sum([os.path.isdir(directory) for directory in self.template_directories]) == len(self.template_directories)
 
         # static file server
-        self.fileserver = StaticURLParser(self.directory)
+        self.fileserver = FileApp
         
         # pluggable index data formatters
         self.formatters = {}
@@ -71,7 +71,8 @@ class Decoupage(object):
                 res = self.get(request)
                 return res(environ, start_response)
             else:
-                return self.fileserver(environ, start_response)
+                fileserver = self.fileserver(path)
+                return fileserver(environ, start_response)
         else:
             raise exc.HTTPNotFound()
 
