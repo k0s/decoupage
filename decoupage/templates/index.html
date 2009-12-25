@@ -10,8 +10,10 @@
   <body>
     <ul>
       <li py:if="request.path_info.strip('/')"><a href="..">..</a></li>
-      <li py:for="f in files"><a href="${f['path']}">${f['description'] or f['name']}</a></li>
-
+      <li py:for="f in files">
+        <a href="${f['path']}">${f.get('title', f['description']) or f['name']}</a><span py:if="'title' in f and f['description']">: ${f['description']}
+          </span>
+      </li>
     </ul>
    </body>
 </html>
