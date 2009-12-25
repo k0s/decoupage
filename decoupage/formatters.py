@@ -40,8 +40,7 @@ class Ignore(object):
     
 
     def __init__(self, ignore):
-        self.match = [ i.strip() for i in ignore.split(',')
-                       if i.strip() ]
+        self.match = ignore.split()
 
     def __call__(self, request, data):
         _files = []
@@ -58,11 +57,11 @@ class All(object):
     """
     only pass files of a certain pattern; 
     the inverse of ignore
+    calling all with no arguments means only files with descriptions are used
     """
     
     def __init__(self, pattern):
-        self.match = [ i.strip() for i in pattern.split(',')
-                       if i.strip() ]
+        self.match = pattern.split()
         
 
     def __call__(self, request, data):

@@ -95,13 +95,8 @@ class Decoupage(object):
         # get the configuraton
         conf = self.conf(path)
 
-        # add data for the files
-        files = []
-        for i in os.listdir(directory):
-            files.append({'path' : '%s/%s' % (path.rstrip('/'), i),
-                          'name': i,
-                          'description': conf.get(i.lower(), None)})
         # build data dictionary
+        files = self.filedata(path, directory, conf)
         data = {'path': path, 'files': files, 'request': request}
 
         # apply formatters
@@ -121,7 +116,6 @@ class Decoupage(object):
             formatter = self.formatters[name](conf.get('/%s' % name, ''))
             formatter(request, data)
 
-
         # render the template
         template = conf.get('/template')
         if template is None:
@@ -138,6 +132,14 @@ class Decoupage(object):
         return self.get_response(res)
 
     ### internal methods
+
+    def filedata(self, path, directory, conf):
+        files = []
+        for i in os.listdir(directory):
+            files.append({'path' : '%s/%s' % (path.rstrip('/'), i),
+                          'name': i,
+                          'description': conf.get(i.lower(), None)})
+        return files
 
     def conf(self, path, cascade=None):
         """returns configuration dictionary appropriate to a path"""
