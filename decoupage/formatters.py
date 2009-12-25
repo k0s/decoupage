@@ -107,6 +107,22 @@ class TitleDescription(FormatterBase):
                 f['title'] = f['description']
                 f['description'] = None
 
+class CSS(object):
+    """specify CSS"""
+
+    def __init__(self, arg):
+        self.css = arg.split()
+    def __call__(self, request, data):
+        data['stylesheets'] = self.css
+
+class Include(object):
+    """include a file at the top of the body"""
+
+    def __init__(self, arg):
+        self.include = arg
+    def __call__(self, request, data):
+        data['include'] = self.include
+
         
 def formatters():
     formatters = {}

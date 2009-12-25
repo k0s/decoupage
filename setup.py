@@ -6,7 +6,7 @@ try:
 except IOError:
     description = ''
 
-version = '0.3.5'
+version = '0.4'
 
 setup(name='decoupage',
       version=version,
@@ -38,8 +38,10 @@ setup(name='decoupage',
       main = decoupage.factory:factory
 
       [decoupage.formatters]
-      ignore = decoupage.formatters:Ignore
       all = decoupage.formatters:All
+      css = decoupage.formatters:CSS
+      ignore = decoupage.formatters:Ignore
+      include = decoupage.formatters:Include
       describe = decoupage.formatters:FilenameDescription
       title = decoupage.formatters:TitleDescription
       """,
