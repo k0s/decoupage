@@ -6,7 +6,7 @@ try:
 except IOError:
     description = ''
 
-version = '0.3.1'
+version = '0.3.2'
 
 setup(name='decoupage',
       version=version,
@@ -32,6 +32,7 @@ setup(name='decoupage',
       # -*- Entry points: -*-
       [console_scripts]
       decoupage-templates = decoupage.templates:main
+      decoupage-formatters = decoupage.formatters:main
 
       [paste.app_factory]
       main = decoupage.factory:factory

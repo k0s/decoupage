@@ -1,4 +1,8 @@
+#!/usr/bin/env python
+
+import sys
 from fnmatch import fnmatch
+from pkg_resources import iter_entry_points
 
 ### abstract base classes for formatters
 
@@ -49,7 +53,7 @@ class Ignore(object):
 
 class All(object):
     """
-    only pass files of a certain pattern;
+    only pass files of a certain pattern; 
     the inverse of ignore
     """
     
@@ -74,6 +78,7 @@ class All(object):
         
 
 class FilenameDescription(FormatterBase):
+    """substitute the description for the filename"""
 
     def __call__(self, request, data):
         for f in data['files']:
@@ -85,6 +90,9 @@ class FilenameDescription(FormatterBase):
 
 
 class TitleDescription(FormatterBase):
+    """splits a description into a title and a description with a separator"""
+    
+
     defaults = { 'separator': ':' }
         
     def __call__(self, request, data):
@@ -98,3 +106,19 @@ class TitleDescription(FormatterBase):
                 f['description'] = None
                 
         
+def formatters():
+    formatters = {}
+    for entry_point in iter_entry_points('decoupage.formatters'):
+        try:
+            formatter = entry_point.load()
+        except:
+            continue
+        formatters[entry_point.name] = formatter
+    return formatters
+
+def main(args=sys.argv[1:]):
+    for name, formatter in formatters().items():
+        print '%s%s' % (name, formatter.__doc__ and ': ' + formatter.__doc__ or '')
+
+if __name__ == '__main__':
+    main()
