@@ -6,7 +6,7 @@ try:
 except IOError:
     description = ''
 
-version = '0.2'
+version = '0.3'
 
 setup(name='decoupage',
       version=version,
@@ -28,9 +28,6 @@ setup(name='decoupage',
          'genshi',
          'martINI',
          ],
-      find_links=[
-        'https://svn.openplans.org/svn/standalone/martINI#egg=martINI',
-        ],
       entry_points="""
       # -*- Entry points: -*-
       [paste.app_factory]

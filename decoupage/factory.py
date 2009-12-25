@@ -1,4 +1,4 @@
-from decoupage import Decoupage
+from web import Decoupage
 from paste.httpexceptions import HTTPExceptionHandler
 
 def factory(global_conf, **app_conf):
