@@ -8,7 +8,6 @@ from pkg_resources import iter_entry_points
 def template_dirs():
     template_dirs = set()
     for formatter in iter_entry_points('decoupage.formatters'):
-        import pdb; pdb.set_trace()
         try:
             formatter.load()
         except:
