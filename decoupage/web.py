@@ -99,6 +99,9 @@ class Decoupage(object):
         files = self.filedata(path, directory, conf)
         data = {'path': path, 'files': files, 'request': request }
         data['title'] = conf.get('/title')
+        data['direcory'] = directory
+        data['include'] = None
+        data['css'] = ()
 
         # apply formatters
         # XXX this should be cached if not self.auto_reload

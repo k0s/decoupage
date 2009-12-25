@@ -6,7 +6,7 @@ try:
 except IOError:
     description = ''
 
-version = '0.3.4'
+version = '0.3.5'
 
 setup(name='decoupage',
       version=version,
