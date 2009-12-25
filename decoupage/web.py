@@ -97,7 +97,8 @@ class Decoupage(object):
 
         # build data dictionary
         files = self.filedata(path, directory, conf)
-        data = {'path': path, 'files': files, 'request': request}
+        data = {'path': path, 'files': files, 'request': request }
+        data['title'] = conf.get('/title')
 
         # apply formatters
         # XXX this should be cached if not self.auto_reload
@@ -123,10 +124,18 @@ class Decoupage(object):
                 template = os.path.join(directory, 'index.html')
             else:
                 template = self.template
-        if not os.path.isabs(template):
-            template = os.path.join(directory, template)
-        if not os.path.exists(template):
-            template = self.template
+        else:
+            if not os.path.isabs(template):
+                _template = os.path.join(directory, template)
+                if os.path.exists(_template):
+                    template = _template
+                else:
+                    for directory in self.template_directories:
+                        if template in os.listdir(directory):
+                            break
+                    else:
+                        raise IOError("template %s not found" % template)
+                
         template = self.loader.load(template)
         res = template.generate(**data).render('html', doctype='html')
         return self.get_response(res)
