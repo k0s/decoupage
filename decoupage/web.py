@@ -99,7 +99,7 @@ class Decoupage(object):
         files = self.filedata(path, directory, conf)
         data = {'path': path, 'files': files, 'request': request }
         data['title'] = conf.get('/title')
-        data['direcory'] = directory
+        data['directory'] = directory
         data['include'] = None
         data['css'] = ()
 
