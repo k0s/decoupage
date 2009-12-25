@@ -4,6 +4,7 @@ import os
 import sys
 from optparse import OptionParser
 from pkg_resources import iter_entry_points
+from pkg_resources import resource_filename
 
 def template_dirs():
     template_dirs = set()
@@ -17,10 +18,17 @@ def template_dirs():
             template_dirs.add(template_dir)
     return template_dirs
         
+def templates():
+    templates = []
+    for directory in template_dirs():
+        templates.extend([os.path.join(directory, filename) 
+                          for filename in os.listdir(directory)
+                          if filename.endswith('.html')])
+    return templates
+
 def main(args=sys.argv[1:]):
-    _template_dirs = template_dirs()
-    for d in _template_dirs:
-        print d
+    for template in templates():
+        print template
 
 if __name__ == '__main__':
     main()
