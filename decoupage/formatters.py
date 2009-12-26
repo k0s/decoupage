@@ -86,8 +86,10 @@ class FilenameDescription(FormatterBase):
         for f in data['files']:
             if f['description'] is None:
                 description = f['name']
-                if 'strip' in self.args:
-                    description = description.rsplit('.', 1)[0]
+                description = description.rsplit('.', 1)[0]
+                decription = description.strip('_')
+                if '_' in description:
+                    description = ' '.join([i.title() for i in description.split('_')])
                 f['description'] = description
 
 
