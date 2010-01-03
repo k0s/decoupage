@@ -6,7 +6,7 @@
       xmlns:xi="http://www.w3.org/2001/XInclude">
   <head>
     <title>${title or path}</title>
-    <link py:for="sheet in stylesheets" rel="stylesheet" type="text/css" href="${sheet}"/>
+    <link py:for="sheet in css" rel="stylesheet" type="text/css" href="${sheet}"/>
   </head>
   <body>
     <xi:include py:if="include" href="${include}"/>
