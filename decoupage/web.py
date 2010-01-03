@@ -8,6 +8,7 @@ from formatters import formatters
 
 from genshi.builder import Markup
 from genshi.template import TemplateLoader
+from genshi.template.base import TemplateError
 from martini.config import ConfigMunger
 from paste.fileapp import FileApp
 from pkg_resources import resource_filename
@@ -141,10 +142,10 @@ class Decoupage(object):
                     else:
                         raise IOError("template %s not found" % template)
                 
-        template = self.loader.load(template)
         try:
+            template = self.loader.load(template)
             res = template.generate(**data).render('html', doctype='html')
-        except TemplateSyntaxError:
+        except TemplateError:
             if local_index:
                 return self.fileserver(local_index)
             raise
