@@ -122,9 +122,11 @@ class Decoupage(object):
 
         # render the template
         template = conf.get('/template')
+        local_index = False 
         if template is None:
             if 'index.html' in [ f['name'] for f in files ]:
-                template = os.path.join(directory, 'index.html')
+                local_index = os.path.join(directory, 'index.html')
+                template = local_index
             else:
                 template = self.template
         else:
@@ -140,7 +142,13 @@ class Decoupage(object):
                         raise IOError("template %s not found" % template)
                 
         template = self.loader.load(template)
-        res = template.generate(**data).render('html', doctype='html')
+        try:
+            res = template.generate(**data).render('html', doctype='html')
+        except TemplateSyntaxError:
+            if local_index:
+                return self.fileserver(local_index)
+            raise
+
         return self.get_response(res)
 
     ### internal methods
