@@ -88,7 +88,7 @@ class Sort(object):
         data['files'] = sorted(data['files'], key=lambda x: x['name'].lower())
 
         if 'reverse' in self.args:
-            data['files'] = reverse(data['files'])
+            data['files'] = list(reversed(data['files']))
     
 
 class FilenameDescription(FormatterBase):
