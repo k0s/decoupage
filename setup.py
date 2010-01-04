@@ -44,6 +44,7 @@ setup(name='decoupage',
       include = decoupage.formatters:Include
       describe = decoupage.formatters:FilenameDescription
       title = decoupage.formatters:TitleDescription
+      sort = decoupage.formatters:Sort
       """,
       )
       

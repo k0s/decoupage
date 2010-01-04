@@ -78,6 +78,18 @@ class All(object):
                     _files.append(f)
         data['files'] = _files
         
+class Sort(object):
+    """ determines how to sort the files in a directory """
+    def __init__(self, pattern):
+        self.args = [i.strip() for i in pattern.split(',')]
+    
+    def __call__(self, request, data):
+
+        data['files'] = sorted(data['files'], key=lambda x: x['name'].lower())
+
+        if 'reverse' in self.args:
+            data['files'] = reverse(data['files'])
+    
 
 class FilenameDescription(FormatterBase):
     """substitute the description for the filename"""
