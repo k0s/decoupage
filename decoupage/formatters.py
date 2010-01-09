@@ -127,7 +127,7 @@ class CSS(object):
     def __init__(self, arg):
         self.css = arg.split()
     def __call__(self, request, data):
-        data['stylesheets'] = self.css
+        data['css'] = self.css
 
 class Include(object):
     """include a file at the top of the body"""
