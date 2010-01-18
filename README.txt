@@ -63,6 +63,8 @@ formatters that are available (which are pluggable setuptools extension points
 at [decoupage.formatters]).  For example: /include = site.html could
 include the site.html genshi template at the top of the body.
 
+Formatters:
+
 all: 
     only pass files of a certain pattern; 
     the inverse of ignore
@@ -76,3 +78,7 @@ ignore: ignore files of a certain pattern
 include: include a file at the top of the body
 css: specify CSS
 
+Decoupage also makes use of other special intrinsic keywords:
+
+inherit:
+transform: 

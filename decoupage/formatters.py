@@ -36,7 +36,10 @@ class FormatterBase(object):
 ### formatters
 
 class Ignore(object):
-    """ignore files of a certain pattern"""
+    """
+    ignore files of a glob patterns.  These files will not be used in the index template.
+    e.g. /ignore = .* *.pdf  # don't list dotfiles and PDFs
+    """
     
 
     def __init__(self, ignore):
@@ -79,7 +82,11 @@ class All(object):
         data['files'] = _files
         
 class Sort(object):
-    """ determines how to sort the files in a directory """
+    """
+    determines how to sort the files in a directory; 
+    right now only by case-insensitive alphabetically
+    * reverse : reverse the 
+    """
     def __init__(self, pattern):
         self.args = [i.strip() for i in pattern.split(',')]
     
