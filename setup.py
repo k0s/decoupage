@@ -6,7 +6,7 @@ try:
 except IOError:
     description = ''
 
-version = '0.4.2'
+version = '0.5'
 
 setup(name='decoupage',
       version=version,
@@ -27,6 +27,7 @@ setup(name='decoupage',
          'PasteScript',
          'genshi',
          'martINI',
+         'contenttransformer',
          ],
       entry_points="""
       # -*- Entry points: -*-
