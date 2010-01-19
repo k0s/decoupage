@@ -95,7 +95,6 @@ ignore:
     These files will not be linked to in the template.
     e.g. /ignore = .* *.pdf  # don't list dotfiles and PDFs
     
-images: display images with thumbnails
 include: include a file at the top of the body
 css: specify CSS used (whitespace separated list)
 
