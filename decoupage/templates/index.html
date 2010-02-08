@@ -10,10 +10,16 @@
   </head>
   <body>
     <xi:include py:if="include" href="${include}"/>
-    <ul>
+    <h1 py:if="title">${title}</h1>
+    <ul id="listing">
       <li py:if="request.path_info.strip('/')"><a href="..">..</a></li>
       <li py:for="f in files">
-        <a href="${f['path']}">${f.get('title', f['description']) or f['name']}</a><span py:if="'title' in f and f['description']">: ${f['description']}
+        <a href="${f['path']}">
+        ${f.get('title', f['description']) or f['name']}</a><span py:if="'title' in f and f['description']">: ${f['description']}
+          </span>
+          <span py:if="'links' in f" py:for="link in f['links']" 
+                class="link">
+          <a href="link['link']">${link['text']}</a>
           </span>
       </li>
     </ul>
