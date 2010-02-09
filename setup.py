@@ -6,7 +6,7 @@ try:
 except IOError:
     description = ''
 
-version = '0.6'
+version = '0.7'
 
 setup(name='decoupage',
       version=version,
@@ -49,6 +49,7 @@ setup(name='decoupage',
       scripts = decoupage.formatter:JavaScript
       sort = decoupage.formatters:Sort
       title = decoupage.formatters:TitleDescription
+      up = decoupage.formatters:Up
       """,
       )
       

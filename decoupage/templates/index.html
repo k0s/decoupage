@@ -15,7 +15,6 @@
     <xi:include py:if="include" href="${include}"/>
     <h1 py:if="title">${title}</h1>
     <ul id="listing">
-      <li py:if="request.path_info.strip('/')"><a href="..">..</a></li>
       <li py:for="f in files">
         <a href="${f['path']}">
         ${f.get('title', f['description']) or f['name']}</a><span py:if="'title' in f and f['description']">: ${f['description']}

@@ -169,10 +169,19 @@ class Decoupage(object):
 
     def filedata(self, path, directory, conf):
         files = []
+
+        # TODO: other items to add
+        # type: 'file' or 'directory'
+        # last_modified
+        # created
+
         for i in os.listdir(directory):
             files.append({'path' : '%s/%s' % (path.rstrip('/'), i),
                           'name': i,
                           'description': conf.get(i.lower(), None)})
+        
+        # TODO: deal with other links in conf
+
         return files
 
     def conf(self, path, cascade=None):
