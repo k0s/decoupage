@@ -106,3 +106,11 @@ inherit: inherit configuration from a certain directory (instead of
 the parent
 
 transform: a list of transformers for contenttransformer
+
+
+TODO
+----
+
+ * allow transformers to be configurable on a per-directory basis
+ * add a ``?format=rss`` query string argument
+ * add a ``?template=foo.html`` query string argument
