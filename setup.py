@@ -6,7 +6,7 @@ try:
 except IOError:
     description = ''
 
-version = '0.7'
+version = '0.7.1'
 
 setup(name='decoupage',
       version=version,
@@ -15,8 +15,8 @@ setup(name='decoupage',
       classifiers=[], # Get strings from http://www.python.org/pypi?%3Aaction=list_classifiers
       author='Jeff Hammel',
       author_email='k0scist@gmail.com',
-      url='http://explosivedecompression.net',
-      license="",
+      url='http://k0s.org',
+      license="GPL",
       packages=find_packages(exclude=['ez_setup', 'examples', 'tests']),
       include_package_data=True,
       zip_safe=False,
