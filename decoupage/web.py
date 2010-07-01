@@ -5,6 +5,7 @@ decoupage: a view with webob to index and serve static content
 import os
 
 from contenttransformer.app import FileTypeTransformer
+from contenttransformer.app import transformers
 from formatters import formatters
 
 from genshi.builder import Markup
@@ -15,6 +16,8 @@ from paste.fileapp import FileApp
 from pkg_resources import resource_filename
 from pkg_resources import iter_entry_points
 from webob import Request, Response, exc
+
+transformers = [i.lower() for i in transformers()]
 
 class Decoupage(object):
 
@@ -45,7 +48,7 @@ class Decoupage(object):
             assert os.path.isdir(directory), "Decoupage template directory %s does not exist!" % directory
 
         # static file server
-        self.fileserver = FileApp
+        self.fileserver = FileApp # XXX still used?!?
         
         # pluggable index data formatters
         self.formatters = {}
@@ -82,7 +85,13 @@ class Decoupage(object):
                 conf = self.conf(request.path_info.rsplit('/',1)[0])
                 if '/transformer' in conf:
                     args = [i.split('=', 1) for i in conf['/transformer'].split(',') if '=' in i]
-                    fileserver = FileTypeTransformer(*args)
+                    kwargs = {}
+                    for i in conf:
+                        if i.startswith('/'):
+                            name = i[1:].lower()
+                            if name in transformers:
+                                kwargs[name] = dict([j.split('=', 1) for j in conf[i].split(',') if '=' in j])
+                    fileserver = FileTypeTransformer(*args, **kwargs)
                 else:
                     fileserver = FileApp
                     
