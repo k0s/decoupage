@@ -3,6 +3,7 @@ decoupage: a view with webob to index and serve static content
 """
 
 import os
+import sys
 
 from contenttransformer.app import FileTypeTransformer
 from contenttransformer.app import transformers
@@ -11,6 +12,7 @@ from formatters import formatters
 from genshi.builder import Markup
 from genshi.template import TemplateLoader
 from genshi.template.base import TemplateError
+from genshi.template.base import TemplateSyntaxError
 from martini.config import ConfigMunger
 from paste.fileapp import FileApp
 from pkg_resources import resource_filename
@@ -167,8 +169,9 @@ class Decoupage(object):
         try:
             template = self.loader.load(template)
             res = template.generate(**data).render('html', doctype='html')
-        except TemplateError:
+        except (TemplateError, TemplateSyntaxError), e:
             if local_index:
+                print repr(e)
                 return self.fileserver(local_index)
             raise
 
