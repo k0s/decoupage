@@ -59,7 +59,8 @@ class Decoupage(object):
                 if template_dir not in self.template_directories and os.path.isdir(template_dir):
                     self.template_directories.append(template_dir)
             except:
-                continue # XXX should probably raise
+                print "Couldn't load formatter: %s" % formatter
+                continue 
             self.formatters[formatter.name] = _formatter
         
         # template loader
