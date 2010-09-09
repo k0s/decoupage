@@ -46,6 +46,7 @@ setup(name='decoupage',
       ignore = decoupage.formatters:Ignore
       include = decoupage.formatters:Include
       links = decoupage.formatters:Links
+      order = decoupage.formatters:Order
       scripts = decoupage.formatters:JavaScript
       sort = decoupage.formatters:Sort
       title = decoupage.formatters:TitleDescription
