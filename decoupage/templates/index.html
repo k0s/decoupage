@@ -7,22 +7,22 @@
   <head>
     <title>${title or path}</title>
     <link py:if="icon" rel="icon" href="${icon}"/>
-    <link py:for="sheet in css" rel="stylesheet" type="text/css" href="${sheet}"/>
-    <script py:for="script in scripts" src="${script}"></script>
-    
+    <link py:for="sheet in css or ()" rel="stylesheet" type="text/css" href="${sheet}"/>
+    <script py:for="script in scripts or ()" src="${script}"></script>
   </head>
   <body>
     <xi:include py:if="include" href="${include}"/>
     <h1 py:if="title">${title}</h1>
     <ul id="listing">
       <li py:for="f in files">
+        <a name="${f['path']}"></a>
         <a href="${f['path']}">
-        ${f.get('title', f['description']) or f['name']}</a><span py:if="'title' in f and f['description']">: ${f['description']}
+          ${f.get('title', f['description']) or f['name']}</a><span py:if="'title' in f and f['description']">: ${f['description']}
           </span>
           <py:if test="'links' in f">
-          <span py:for="link in f['links']" class="link">
-          <a href="${link['link']}">${link['text']}</a>
-          </span>
+            <span py:for="link in f['links']" class="link">
+              <a href="${link['link']}">${link['text']}</a>
+            </span>
           </py:if>
       </li>
     </ul>
