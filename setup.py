@@ -1,12 +1,12 @@
 from setuptools import setup, find_packages
-import sys, os
 
+# use README as long_description
 try:
     description = file("README.txt").read()
 except IOError:
     description = ''
 
-version = '0.8'
+version = '0.9'
 
 setup(name='decoupage',
       version=version,
@@ -37,6 +37,9 @@ setup(name='decoupage',
 
       [paste.app_factory]
       main = decoupage.factory:factory
+
+      [decoupage.formats]
+      json = decoupage.formats:format_json
 
       [decoupage.formatters]
       all = decoupage.formatters:All
