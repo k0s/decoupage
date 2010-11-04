@@ -220,6 +220,7 @@ class Decoupage(object):
             modified = datetime.fromtimestamp(modified)
             files.append({'path' : '%s/%s' % (path.rstrip('/'), i),
                           'name': i,
+                          'size': os.path.getsize(filepath),
                           'modified': modified,
                           'description': conf.get(i.lower(), None),
                           'type': filetype})
