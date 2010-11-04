@@ -128,6 +128,8 @@ class FilenameDescription(FormatterBase):
     """
     # TODO : deal with CamelCaseFilenames
 
+    separators = ['_', '-'] # space substitute separators
+
     def __call__(self, request, data):
         for f in data['files']:
             if f['description'] is None:
@@ -135,8 +137,10 @@ class FilenameDescription(FormatterBase):
                 if '.' in description:
                     description = description.rsplit('.', 1)[0]
                 decription = description.strip('_')
-                if '_' in description:
-                    description = ' '.join([i.title() for i in description.split('_')])
+                for separator in self.separators:
+                    if separator in description:
+                        description = ' '.join([i.title() for i in description.split(separator)])
+                        
                 f['description'] = description
 
 
