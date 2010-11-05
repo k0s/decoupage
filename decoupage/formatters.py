@@ -129,6 +129,7 @@ class FilenameDescription(FormatterBase):
     # TODO : deal with CamelCaseFilenames
 
     separators = ['_', '-'] # space substitute separators
+    lesser_words = [ 'or', 'a', 'the', 'on', 'of' ] # unimportant words
 
     def __call__(self, request, data):
         for f in data['files']:
@@ -139,8 +140,9 @@ class FilenameDescription(FormatterBase):
                 decription = description.strip('_')
                 for separator in self.separators:
                     if separator in description:
-                        description = ' '.join([i.title() for i in description.split(separator)])
-                        
+                        description = ' '.join([(i in self.lesser_words) and i or i.title()
+                                                for i in description.split(separator)])
+                        description = description[0].upper() + description[1:]
                 f['description'] = description
 
 
