@@ -18,6 +18,12 @@ def format_json(data):
   return 'application/json', json.dumps(data['files'])
   
 class RSS(object):
+  """RSS for indices"""
 
-  def __init__(self, n=10):
+  def __init__(self, app, count=10, cascade=False):
+    self.app = app # the decoupage
+    self.count = count
+    self.cascade = cascade
+
+  def __call__(self, request, data):
     pass
