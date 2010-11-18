@@ -26,4 +26,4 @@ class RSS(object):
     self.cascade = cascade
 
   def __call__(self, request, data):
-    pass
+    import pdb; pdb.set_trace()

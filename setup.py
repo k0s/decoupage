@@ -6,7 +6,7 @@ try:
 except IOError:
     description = ''
 
-version = '0.9'
+version = '0.9.1'
 
 setup(name='decoupage',
       version=version,
@@ -22,13 +22,15 @@ setup(name='decoupage',
       zip_safe=False,
       install_requires=[
           # -*- Extra requirements: -*-
-         'WebOb',	
-         'Paste',
-         'PasteScript',
-         'genshi',
-         'martINI',
-         'contenttransformer',
+          'WebOb',	
+          'Paste',
+          'PasteScript',
+          'genshi',
+          'martINI',
+          'contenttransformer',
+          'PyRSS2Gen',
          ],
+      dependency_links=['http://www.dalkescientific.com/Python/PyRSS2Gen-1.0.0.tar.gz#egg=PyRSS2Gen'],
       entry_points="""
       # -*- Entry points: -*-
       [console_scripts]
