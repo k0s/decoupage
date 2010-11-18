@@ -212,6 +212,8 @@ class Decoupage(object):
     def filedata(self, path, directory, conf=None):
         conf = conf or {}
         files = []
+
+        # get data for files
         filenames = os.listdir(directory)
         for i in filenames:
             filepath = os.path.join(directory, i)
@@ -220,11 +222,13 @@ class Decoupage(object):
                 filetype = 'directory'
             modified = os.path.getmtime(filepath)
             modified = datetime.fromtimestamp(modified)
-            files.append({'path' : '%s/%s' % (path.rstrip('/'), i),
-                          'name': i,
-                          'size': os.path.getsize(filepath),
-                          'modified': modified,
-                          'type': filetype})
+            data = {'path' : '%s/%s' % (path.rstrip('/'), i),
+                    'name': i,
+                    'modified': modified,
+                    'type': filetype}
+            if filetype == 'file':
+                data['size'] =  os.path.getsize(filepath)
+            files.append(data)
         
         # TODO: deal with other links in conf
         for i in conf:
