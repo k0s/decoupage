@@ -6,7 +6,7 @@ try:
 except IOError:
     description = ''
 
-version = '0.9.1'
+version = '0.10.0'
 
 setup(name='decoupage',
       version=version,
@@ -41,7 +41,7 @@ setup(name='decoupage',
       main = decoupage.factory:factory
 
       [decoupage.formats]
-      json = decoupage.formats:format_json
+      json = decoupage.formats:JSON
 
       [decoupage.formatters]
       all = decoupage.formatters:All
