@@ -2,6 +2,9 @@
 pluggable formats for directory listings
 """
 
+import datetime
+import PyRSS2Gen
+from utils import link
 try:
   import json as json
 except ImportError:
@@ -13,7 +16,7 @@ class JSON(object):
   just (basically) return the data
   """
 
-  def __init__(self, app, foo):
+  def __init__(self, app):
     self.app = app
 
   def __call__(self, request, data):
@@ -34,4 +37,16 @@ class RSS(object):
     self.cascade = cascade
 
   def __call__(self, request, data):
-    import pdb; pdb.set_trace()
+    items = [ PyRSS2Gen.RSSItem(title=item['name'],
+                                description=item['description'] or item['name'],
+                                pubDate=item['modified'],
+                                guid=PyRSS2Gen.Guid(link(request, item['path'])))
+              for item in data['files'] ]
+    path_link = link(request, data['path'])
+    rss = PyRSS2Gen.RSS2(title=data['title'] or data['path'],
+                         link=path_link,
+                         description=data['title'] or data['path'],
+                         lastBuildDate = datetime.datetime.now(),
+                         items=items
+                         )
+    return 'application/rss+xml', rss.to_xml()

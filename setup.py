@@ -42,6 +42,7 @@ setup(name='decoupage',
 
       [decoupage.formats]
       json = decoupage.formats:JSON
+      rss = decoupage.formats:RSS
 
       [decoupage.formatters]
       all = decoupage.formatters:All
