@@ -6,7 +6,7 @@ try:
 except IOError:
     description = ''
 
-version = '0.10.0'
+version = '0.10.1'
 
 setup(name='decoupage',
       version=version,
@@ -26,8 +26,8 @@ setup(name='decoupage',
           'Paste',
           'PasteScript',
           'genshi',
-          'martINI',
-          'contenttransformer',
+          'martINI>=0.4',
+          'contenttransformer>=0.3.3',
           'PyRSS2Gen',
          ],
       dependency_links=['http://www.dalkescientific.com/Python/PyRSS2Gen-1.0.0.tar.gz#egg=PyRSS2Gen'],
