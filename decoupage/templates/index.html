@@ -5,10 +5,7 @@
       xmlns:py="http://genshi.edgewall.org/"
       xmlns:xi="http://www.w3.org/2001/XInclude">
   <head>
-    <title>${title or path}</title>
-    <link py:if="icon" rel="icon" href="${icon}"/>
-    <link py:for="sheet in css or ()" rel="stylesheet" type="text/css" href="${sheet}"/>
-    <script py:for="script in scripts or ()" src="${script}"></script>
+    <xi:include href="head.html"/>
   </head>
   <body>
     <xi:include py:if="include" href="${include}"/>
