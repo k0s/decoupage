@@ -96,19 +96,27 @@ class Decoupage(object):
         
 
     ### methods dealing with HTTP
+        
     def __call__(self, environ, start_response):
+
+        # boilerplate: request and filename
         request = Request(environ)
         filename = request.path_info.strip('/')
         path = os.path.join(self.directory, filename)
+
+        # check to see what we have to serve
         if os.path.exists(path):
+            
             if os.path.isdir(path):
-
-                if not request.path_info.endswith('/'):
-                    raise exc.HTTPMovedPermanently(add_slash=True)
-
-                res = self.get(request)
+                # serve an index
+                if request.path_info.endswith('/'):
+                    res = self.get(request)
+                else:
+                    res = exc.HTTPMovedPermanently(add_slash=True)
                 return res(environ, start_response)
+
             else:
+                # serve a file
                 conf = self.conf(request.path_info.rsplit('/',1)[0])
                 if '/transformer' in conf:
                     args = [i.split('=', 1) for i in conf['/transformer'].split(',') if '=' in i]
@@ -125,7 +133,9 @@ class Decoupage(object):
                 fileserver = fileserver(path)
                 return fileserver(environ, start_response)
         else:
-            raise exc.HTTPNotFound()
+            # file does not exist
+            response = exc.HTTPNotFound()
+            return response(environ, start_response)
 
 
     def get(self, request):
