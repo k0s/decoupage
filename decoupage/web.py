@@ -33,14 +33,14 @@ class Decoupage(object):
                  'template_directories': '' # list of directories to look for templates
                  }
 
-    def __init__(self, **app_conf):
+    def __init__(self, **kw):
 
         # set defaults from app configuration
-        kw = self.app_conf('decoupage', app_conf)
         for key in self.defaults:
             setattr(self, key, kw.get(key, self.defaults[key]))
 
         # configure defaults
+        assert self.directory, "Decoupage: directory not specified"
         self.auto_reload = self.auto_reload.lower() == 'true'
         self.cascade = self.cascade.lower() == 'true'
         self.directory = self.directory.rstrip(os.path.sep)
@@ -54,8 +54,8 @@ class Decoupage(object):
         self.fileserver = FileApp
 
         # pluggable formats
-        s = 'decoupage.format.'
-        _format_args = [ (i.split(s, 1)[-1], j) for i, j in app_conf.items()
+        s = 'format.'
+        _format_args = [ (i.split(s, 1)[-1], j) for i, j in kw.items()
                          if i.startswith(s) ]
         format_args = {}
         for i, j in _format_args:
@@ -309,9 +309,3 @@ class Decoupage(object):
                 if key in self.formatters:
                     formatter = self.formatters[key](value)        
 
-
-    def app_conf(self, keystr, app_conf):
-        keystr += '.'
-        return dict([(key.split(keystr, 1)[-1], value)
-                     for key, value in app_conf.items()
-                     if key.startswith(keystr) ])        
