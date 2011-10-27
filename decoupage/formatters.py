@@ -204,6 +204,7 @@ class Up(object):
         path = request.path_info
         if (path != '/') and self.up:
             data['files'].insert(0, {'path': '..',
+                                     'type': 'directory',
                                      'name': path.rsplit('/', 1)[0] + '/',
                                      'description': self.up})
 

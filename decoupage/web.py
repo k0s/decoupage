@@ -156,6 +156,9 @@ class Decoupage(object):
         files = self.filedata(path, directory, conf)
         data = {'path': path, 'files': files, 'request': request }
 
+        # add a function to get the path to files
+        data['filepath'] = lambda *segments: os.path.join(*([directory] + list(segments)))
+
         # defaults; TODO: make this better
         # there shouldn't need to be defaults;
         # iirc, genshi has a mode where these will default to None
@@ -208,8 +211,8 @@ class Decoupage(object):
                 if os.path.exists(_template):
                     template = _template
                 else:
-                    for directory in self.template_directories:
-                        if template in os.listdir(directory):
+                    for _directory in self.template_directories:
+                        if template in os.listdir(_directory):
                             break
                     else:
                         raise IOError("template %s not found" % template)
