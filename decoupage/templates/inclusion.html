@@ -12,12 +12,24 @@
     <xi:include py:if="include" href="${include}"/>
     <h1 py:if="title">${title}</h1>
 
+    <ul py:if="[i for i in files if i['type'] == 'directory']">
+      <li py:for="f in [d for d in files if d['type'] == 'directory']">
+        <a href="${f['path']}">
+          ${f.get('title', f['description']) or f['name']}</a><span py:if="'title' in f and f['description']">: ${f['description']}</span>
+        <py:if test="'links' in f">
+          <span py:for="link in f['links']" class="link">
+            <a href="${link['link']}">${link['text']}</a>
+          </span>
+        </py:if>
+      </li>
+    </ul>
+
     <py:for each="index, f in enumerate([i for i in files if i['type'] == 'file'])">
       <!-- separate with an hr -->
       <hr py:if="index"/>
       <a name="${f['name']}"></a>
-      ${file(filepath(f['name'])).read()}
-      <a href="#${f['name']}">#</a>
+      <div class="inclusion">${file(filepath(f['name'])).read()}</div>
+      <a href="${f['name']}">#</a>
     </py:for>
   </body>
 </html>
