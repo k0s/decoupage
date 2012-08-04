@@ -198,7 +198,7 @@ class Decoupage(object):
 
         # render the template
         template = conf.get('/template')
-        local_index = False 
+        local_index = False
         if template is None:
             if 'index.html' in [ f['name'] for f in files ]:
                 local_index = os.path.join(directory, 'index.html')
@@ -251,7 +251,7 @@ class Decoupage(object):
             if filetype == 'file':
                 data['size'] =  os.path.getsize(filepath)
             files.append(data)
-        
+
         # TODO: deal with other links in conf
         for i in conf:
             if i in filenames or i.startswith('/'):
@@ -260,7 +260,7 @@ class Decoupage(object):
                 files.append({'path': i,
                               'name': i,
                               'type': link})
-            
+
         for f in files:
             f['description'] = conf.get(f['name'], None)
 
@@ -304,7 +304,7 @@ class Decoupage(object):
             parent_configuration = self.conf(inherit_directory)
             for key, value in parent_configuration.items():
                 if key.startswith('/') and key not in conf:
-                    conf[key] = value                
+                    conf[key] = value
 
         # cache configuration
         if not self.auto_reload:
@@ -320,5 +320,5 @@ class Decoupage(object):
             if key.startswith('/'):
                 key = key[1:]
                 if key in self.formatters:
-                    formatter = self.formatters[key](value)        
+                    formatter = self.formatters[key](value)
 
