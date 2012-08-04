@@ -6,7 +6,7 @@ try:
 except IOError:
     description = ''
 
-version = '0.10.3'
+version = '0.11'
 
 setup(name='decoupage',
       version=version,
@@ -22,7 +22,7 @@ setup(name='decoupage',
       zip_safe=False,
       install_requires=[
           # -*- Extra requirements: -*-
-          'WebOb',	
+          'WebOb',
           'Paste',
           'PasteScript',
           'genshi',
@@ -59,4 +59,4 @@ setup(name='decoupage',
       up = decoupage.formatters:Up
       """,
       )
-      
+

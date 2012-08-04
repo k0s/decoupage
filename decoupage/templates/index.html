@@ -10,7 +10,7 @@
   </head>
   <body>
     <xi:include py:if="include" href="${include}"/>
-    <h1 py:if="title">${title}</h1>
+    <h1 py:if="title"><a py:if="link" href="${link}">${title}</a><py:if test="not link">${title}</py:if></h1>
     <ul id="listing">
       <li py:for="f in files">
         <a name="${f['path']}"></a>
