@@ -4,11 +4,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:py="http://genshi.edgewall.org/"
       xmlns:xi="http://www.w3.org/2001/XInclude">
-  <!-- basic index of files -->
   <head>
     <xi:include href="head.html"/>
   </head>
   <body>
     <xi:include py:if="include" href="${include}"/>
+    <div id="HTTPNotFound">
+      <h1>404 Not Found</h1>
+    </div>
   </body>
 </html>
