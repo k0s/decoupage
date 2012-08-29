@@ -85,7 +85,7 @@ class Decoupage(object):
             except Exception, e:
                 # record the error, but persist
                 print >> sys.stderr, "Couldn't load formatter: %s" % formatter
-                print >> sts.stderr, e
+                print >> sys.stderr, e
                 continue
             self.formatters[formatter.name] = _formatter
 
