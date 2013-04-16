@@ -206,16 +206,33 @@ class Links(FormatterBase):
     foo.html = description of foo; [PDF]=foo.pdf; [TXT]=foo.txt
     """
 
+    fatal = False
     defaults = { 'separator': ';' }
+
 
     def __call__(self, request, data):
         for f in data['files']:
             if f['description'] and self.separator in f['description']:
-                f['description'], links = f['description'].split(self.separator, 1)
-                links = links.split(self.separator)
-                assert min(['=' in link for link in links])
-                links = [ link.split('=', 1) for link in links ]
-                f['links'] = [{ 'text': text, 'link': link }
+                description, links = f['description'].split(self.separator, 1)
+                links = links.rstrip().split(self.separator)
+
+                if not min(['=' in link for link in links]):
+                    message = """%s
+
+%s: misformatted description: %s (separator: %s)""" % (f,
+                                                       self.__class__.__name__,
+                                                       description,
+                                                       self.separator)
+                    if self.fatal:
+                        raise AssertionError(message)
+                    else:
+                        print >> sys.stderr, message
+                        continue
+
+                f['description'] = description
+
+                links = [link.split('=', 1) for link in links]
+                f['links'] = [{'text': text, 'link': link}
                               for text, link in links]
 
 
