@@ -243,7 +243,21 @@ class Decoupage(object):
             filetype = 'file'
             if os.path.isdir(filepath):
                 filetype = 'directory'
-            modified = os.path.getmtime(filepath)
+            try:
+                modified = os.path.getmtime(filepath)
+            except OSError:
+                # the file (mysteriously) may not exist by this time(!)
+                #  File "/home/jhammel/web/src/decoupage/decoupage/web.py", line 114, in __call__
+                #    res = self.get(request)
+                #  File "/home/jhammel/web/src/decoupage/decoupage/web.py", line 162, in get
+                #    files = self.filedata(path, directory, conf)
+                #  File "/home/jhammel/web/src/decoupage/decoupage/web.py", line 246, in filedata
+                #    modified = os.path.getmtime(filepath)
+                #  File "/home/jhammel/web/lib/python2.6/genericpath.py", line 54, in getmtime
+                #    return os.stat(filename).st_mtime
+                # OSError: [Errno 2] No such file or directory: '/home/jhammel/web/site/portfolio/ideas/.#index.ini'
+                continue # wt{h,f}???
+
             modified = datetime.fromtimestamp(modified)
             data = {'path' : '%s/%s' % (path.rstrip('/'), i),
                     'name': i,
