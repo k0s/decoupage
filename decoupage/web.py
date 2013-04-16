@@ -2,6 +2,14 @@
 decoupage: a view with webob to index and serve static content
 """
 
+# TODO:
+# files like `index.ini`
+# -> http://k0s.org/portfolio/ideas/#index.ini#
+#
+# oops. Handle it better
+# - either # is a magic hide character
+# - or you urlescape that guy
+
 import os
 import sys
 

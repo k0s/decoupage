@@ -4,12 +4,11 @@ decoupage
 what is it?
 -----------
 
-decoupage is a static file server that allows for index pages
+`decoupage` is a *dynamic* file server that allows for index pages
 configurable with genshi templates and .ini files.  I mainly wrote it
 because i was tired of using apache for serving my website and
 generating index.html files by hand.  Decoupage provides views into
 the filesystem.
-
 
 
 how do i use it?
@@ -84,7 +83,7 @@ title:
     'title', per file
     Arguments:
     * separator: what separator to use (':' by default)
-    
+
 describe: 
     obtain the description from the filename
     the file extension (if any) will be dropped and
