@@ -22,6 +22,7 @@
               <a href="${link['link']}">${link['text']}</a>
             </span>
           </py:if>
+          <time class="date" py:if="'datestamp' in f">${f['datestamp']}</time>
       </li>
     </ul>
    </body>

@@ -2,6 +2,7 @@
 
 import random
 import sys
+from datetime import datetime
 from fnmatch import fnmatch
 from pkg_resources import iter_entry_points
 
@@ -76,10 +77,11 @@ class All(object):
                         _files.append(f)
                         break
             else:
-                # use only files where the description is not None
-                if f['description'] is not None:
+                # use only files where the title or description is not None
+                if (f['description'] is not None) or (f.get('title') is not None):
                     _files.append(f)
         data['files'] = _files
+
 
 class Sort(FormatterBase):
     """
@@ -200,6 +202,31 @@ class TitleDescription(FormatterBase):
                 f['title'] = f['description']
                 f['description'] = None
 
+class Datestamp(FormatterBase):
+    """
+    datestamps for modified times
+    """
+    # TODO:
+    # - currently we only do modified; TODO: created/modified/etc
+    # - use modified dateutil from bitsyblog;
+    # - e.g. javascript for things like e.g. "Yesterday"
+    key = 'modified'
+
+    def __init__(self, string):
+        FormatterBase.__init__(self, string)
+
+        # check formatting string now v later
+        datetime.now().strftime(self._string)
+
+    def __call__(self, request, data):
+        for f in data['files']:
+            _datetime = f.get(self.key)
+            try:
+                datestamp = _datetime.strftime(self._string)
+                f['datestamp'] = datestamp
+            except:
+                raise # TODO: handle more better
+
 class Links(FormatterBase):
     """
     allow list of links per item:
@@ -207,7 +234,7 @@ class Links(FormatterBase):
     """
 
     fatal = False
-    defaults = { 'separator': ';' }
+    defaults = {'separator': ';'}
 
 
     def __call__(self, request, data):
@@ -285,6 +312,7 @@ class Include(object):
     def __call__(self, request, data):
         data['include'] = self.include
 
+###
 
 def formatters():
     formatters = {}
