@@ -3,6 +3,7 @@
       xmlns:xi="http://www.w3.org/2001/XInclude"
       py:strip="True">
   <!-- generic head template to be <xi:include>-d -->
+  <meta charset="utf-8"></meta>
   <title>${title or path}</title>
   <link py:if="icon" rel="icon" href="${icon}"/>
   <link py:for="sheet in css or ()" rel="stylesheet" type="text/css" href="${sheet}"/>
