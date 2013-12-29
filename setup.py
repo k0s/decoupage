@@ -36,6 +36,7 @@ setup(name='decoupage',
       [console_scripts]
       decoupage-templates = decoupage.templates:main
       decoupage-formatters = decoupage.formatters:main
+      decoupage = decoupage.cli:main
 
       [paste.app_factory]
       main = decoupage.factory:factory
