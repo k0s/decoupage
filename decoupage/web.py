@@ -189,20 +189,8 @@ class Decoupage(object):
         data['scripts'] = ()
 
         # apply formatters
-        # XXX this should be cached if not self.auto_reload
-        if '/formatters' in conf:
-            # ordered list of formatters to be applied first
-            formatters = [ i for i in conf['/formatters'].split()
-                           if i in self.formatters ]
-        else:
-            formatters = []
-        for key in conf:
-            if key.startswith('/'):
-                key = key[1:]
-                if key in self.formatters and key not in formatters:
-                    formatters.append(key)
-        for name in formatters:
-            formatter = self.formatters[name](conf.get('/%s' % name, ''))
+        formatters = self.get_formatters(path)
+        for formatter in formatters:
             formatter(request, data)
 
         # return an alternate format if specified
@@ -352,11 +340,23 @@ class Decoupage(object):
 
         return conf
 
-    def fmtrs(self, path):
-        formatters = []
-        for key, value in self.conf(path).items():
+    def get_formatters(self, path):
+        """return formatters for a path"""
+        retval = []
+        conf = self.conf(path)
+        # apply formatters
+        # XXX this should be cached if not self.auto_reload
+        if '/formatters' in conf:
+            # ordered list of formatters to be applied first
+            formatters = [ i for i in conf['/formatters'].split()
+                           if i in self.formatters ]
+        else:
+            formatters = []
+        for key in conf:
             if key.startswith('/'):
                 key = key[1:]
-                if key in self.formatters:
-                    formatter = self.formatters[key](value)
+                if key in self.formatters and key not in formatters:
+                    formatters.append(key)
+        for name in formatters:
+            retval.append(self.formatters[name](conf.get('/%s' % name, '')))
 

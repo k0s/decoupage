@@ -91,7 +91,7 @@ class Sort(FormatterBase):
     """
     defaults = {'order': 'name'}
 
-    def __init__(self, pattern):
+    def __init__(self, pattern=''):
         FormatterBase.__init__(self, pattern)
         self.orders = {'name': self.name,
                        'random': self.random,
