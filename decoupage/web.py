@@ -1,5 +1,5 @@
 """
-decoupage: a view with webob to index and serve static content
+decoupage: a dynamic file server
 """
 
 # TODO:
