@@ -13,7 +13,7 @@ import os
 import socket
 import sys
 
-from .formatters import Datestamp, Sort, Up
+from .formatters import Datestamp, Sort, Up, DirectoryIndicator
 from .web import Decoupage
 from wsgiref import simple_server
 
@@ -27,7 +27,10 @@ class DecoupageServer(Decoupage):
         Decoupage.__init__(self, **kwargs)
         # default formatters
         # TODO: make configurable
-        self._formatters = [Sort(), Up('..'), Datestamp('modified: %m %d, %Y')]
+        self._formatters = [Sort(),
+                            DirectoryIndicator('/'),
+                            Up('..'),
+                            Datestamp('modified: %m %d, %Y')]
     def get_formatters(self, path):
         return self._formatters
 

@@ -1,4 +1,4 @@
-from setuptools import setup, find_packages
+from setuptools import setup
 
 # use README as long_description
 try:
@@ -6,7 +6,7 @@ try:
 except IOError:
     description = ''
 
-version = '0.13.0'
+version = '0.13.1'
 
 setup(name='decoupage',
       version=version,
@@ -17,7 +17,7 @@ setup(name='decoupage',
       author_email='k0scist@gmail.com',
       url='http://k0s.org/hg/decoupage',
       license="GPL",
-      packages=find_packages(exclude=['ez_setup', 'examples', 'tests']),
+      packages=['decoupage'],
       include_package_data=True,
       zip_safe=False,
       install_requires=[
@@ -49,6 +49,7 @@ setup(name='decoupage',
       all = decoupage.formatters:All
       css = decoupage.formatters:CSS
       datestamp = decoupage.formatters:Datestamp
+      directory = decoupage.formatters:DirectoryIndicator
       describe = decoupage.formatters:FilenameDescription
       icon = decoupage.formatters:Favicon
       ignore = decoupage.formatters:Ignore
