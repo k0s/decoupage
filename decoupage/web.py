@@ -359,4 +359,4 @@ class Decoupage(object):
                     formatters.append(key)
         for name in formatters:
             retval.append(self.formatters[name](conf.get('/%s' % name, '')))
-
+        return retval
