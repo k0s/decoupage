@@ -3,6 +3,7 @@ decoupage: a dynamic file server
 """
 
 # TODO:
+
 # handle files with `#`s like like `#index.ini`
 # -> http://k0s.org/portfolio/ideas/#index.ini#
 #
@@ -10,9 +11,12 @@ decoupage: a dynamic file server
 # - either # is a magic hide character
 # - or you urlescape that guy
 
+# OrderedDict
+
 import os
 import sys
 
+from collections import OrderedDict
 from contenttransformer.app import FileTypeTransformer
 from contenttransformer.app import transformers
 from datetime import datetime
@@ -29,7 +33,6 @@ from pkg_resources import resource_filename
 from webob import Request, Response, exc
 
 transformers = transformers()
-
 string = (str, unicode)
 
 class Decoupage(object):
@@ -244,7 +247,7 @@ class Decoupage(object):
     ### internal methods
 
     def filedata(self, path, directory, conf=None):
-        conf = conf or {}
+        conf = conf or OrderedDict()
         files = []
 
         # get data for files
@@ -307,7 +310,7 @@ class Decoupage(object):
         if hasattr(self, '_conf') and path_tuple in self._conf:
             return self._conf[path_tuple]
 
-        conf = {}
+        conf = OrderedDict()
 
         # local configuration
         ini_path = os.path.join(directory, 'index.ini')
