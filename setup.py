@@ -32,8 +32,8 @@ setup(name='decoupage',
          ],
       dependency_links=['http://www.dalkescientific.com/Python/PyRSS2Gen-1.0.0.tar.gz#egg=PyRSS2Gen'],
       entry_points="""
-      # -*- Entry points: -*-
       [console_scripts]
+      create-decoupage-index = decoupage.create_index:main
       decoupage-templates = decoupage.templates:main
       decoupage-formatters = decoupage.formatters:main
       decoupage = decoupage.cli:main
