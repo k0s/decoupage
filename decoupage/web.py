@@ -35,6 +35,7 @@ from webob import Request, Response, exc
 transformers = transformers()
 string = (str, unicode)
 
+
 class Decoupage(object):
 
     ### class level variables
@@ -120,6 +121,7 @@ class Decoupage(object):
     ### methods dealing with HTTP
 
     def __call__(self, environ, start_response):
+        """WSGI application"""
 
         # boilerplate: request and filename
         request = Request(environ)
@@ -181,7 +183,7 @@ class Decoupage(object):
         ### build data dictionary
         # TODO: separate these out into several formatters
         files = self.filedata(path, directory, conf)
-        data = {'path': path, 'files': files, 'request': request }
+        data = {'path': path, 'files': files, 'request': request}
 
         # add a function to get the path to files
         data['filepath'] = lambda *segments: os.path.join(*([directory] + list(segments)))
