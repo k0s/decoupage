@@ -11,7 +11,6 @@ decoupage: a dynamic file server
 # - either # is a magic hide character
 # - or you urlescape that guy
 
-# OrderedDict
 
 import os
 import sys
@@ -285,6 +284,7 @@ class Decoupage(object):
 
         # TODO: deal with other links in conf
         for i in conf:
+
             if i in filenames or i.startswith('/'):
                 continue
             if i.startswith('http://') or i.startswith('https://'):
@@ -340,7 +340,7 @@ class Decoupage(object):
         # cache configuration
         if not self.auto_reload:
             if not hasattr(self, '_conf'):
-                self._conf = {}
+                self._conf = OrderedDict()
             self._conf[path_tuple] = conf
 
         return conf
