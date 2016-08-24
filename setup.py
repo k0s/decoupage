@@ -6,7 +6,7 @@ try:
 except IOError:
     description = ''
 
-version = '0.13.3'
+version = '0.14.0'
 
 setup(name='decoupage',
       version=version,
@@ -26,7 +26,7 @@ setup(name='decoupage',
           'Paste',
           'PasteScript',
           'genshi',
-          'martINI>=0.4',
+          'martINI>=0.4.2',
           'contenttransformer>=0.3.3',
           'PyRSS2Gen',
          ],

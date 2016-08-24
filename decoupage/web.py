@@ -34,6 +34,16 @@ from webob import Request, Response, exc
 transformers = transformers()
 string = (str, unicode)
 
+class FileSorter(object):
+    def __init__(self, *keys):
+        self.keys = keys
+    def __call__(self, item):
+        try:
+            index = self.keys.index(item['name'])
+        except ValueError:
+            index = len(self.keys)
+        return (index, item['name'].lower(), item['name'])
+
 
 class Decoupage(object):
 
@@ -45,6 +55,7 @@ class Decoupage(object):
                  'template': 'index.html', # XXX see below
                  'template_directories': '', # list of directories to look for templates
                  'charset': 'utf-8', # content encoding for index.html files; -> `Content-Type: text/html; charset=ISO-8859-1`
+                 'file_sorter': FileSorter
                  }
 
     def __init__(self, **kw):
@@ -247,6 +258,13 @@ class Decoupage(object):
 
     ### internal methods
 
+    def file_sort_key(filename, keys):
+        try:
+            index = keys.index(filename)
+        except ValueError:
+            index = len(keys)
+        return (index, filename.lower(), filename)
+
     def filedata(self, path, directory, conf=None):
         conf = conf or OrderedDict()
         files = []
@@ -282,16 +300,21 @@ class Decoupage(object):
                 data['size'] =  os.path.getsize(filepath)
             files.append(data)
 
-        # TODO: deal with other links in conf
         for i in conf:
 
             if i in filenames or i.startswith('/'):
                 continue
+            # TODO: deal with other links in conf;
+            # this actually doesn't work because the ':' is magical to .ini files
             if i.startswith('http://') or i.startswith('https://'):
                 files.append({'path': i,
                               'name': i,
                               'type': link})
 
+        # TODO: sort files
+        files = sorted(files, key=self.file_sorter(*conf.keys()))
+
+        # get the description
         for f in files:
             f['description'] = conf.get(f['name'], None)
 
