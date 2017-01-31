@@ -24,6 +24,7 @@ from genshi.builder import Markup
 from genshi.template import TemplateLoader
 from genshi.template.base import TemplateError
 from genshi.template.base import TemplateSyntaxError
+from genshi.template.loader import TemplateNotFound
 from martini.config import ConfigMunger
 from paste.fileapp import FileApp
 from pkg_resources import iter_entry_points
@@ -31,8 +32,10 @@ from pkg_resources import load_entry_point
 from pkg_resources import resource_filename
 from webob import Request, Response, exc
 
+
 transformers = transformers()
 string = (str, unicode)
+
 
 class FileSorter(object):
     def __init__(self, *keys):
@@ -237,15 +240,20 @@ class Decoupage(object):
                         if template in os.listdir(_directory):
                             break
                     else:
-                        raise IOError("template %s not found" % template)
+                        raise TemplateNotFound("template %s not found" % template)
+
+        # extend template `search_path` to include local directory
+        self.loader.search_path.insert(0, directory)
         try:
             template = self.loader.load(template)
             res = template.generate(**data).render('html', doctype='html')
-        except (TemplateError, TemplateSyntaxError), e:
+        except (TemplateError, TemplateSyntaxError, TemplateNotFound), e:
             if local_index:
                 print repr(e)
                 return self.fileserver(local_index)
             raise
+        finally:
+            self.loader.search_path.pop(0)
 
         # set charset if given
         kw = {}
