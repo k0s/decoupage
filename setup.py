@@ -2,7 +2,7 @@ from setuptools import setup
 
 # use README as long_description
 try:
-    description = file("README.txt").read()
+    description = open("README.txt").read()
 except IOError:
     description = ''
 
