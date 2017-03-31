@@ -31,6 +31,7 @@ setup(name='decoupage',
           'PyRSS2Gen',
          ],
       dependency_links=['http://www.dalkescientific.com/Python/PyRSS2Gen-1.0.0.tar.gz#egg=PyRSS2Gen'],
+      tests_require=['tox'],
       entry_points="""
       [console_scripts]
       create-decoupage-index = decoupage.create_index:main
