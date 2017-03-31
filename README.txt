@@ -108,6 +108,11 @@ the parent
 transform: a list of transformers for contenttransformer
 
 
+Testing
+-------
+
+Right now, there is minimal testing.
+
 TODO
 ----
 
