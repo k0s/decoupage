@@ -39,7 +39,7 @@ def main(args=sys.argv[1:]):
                         help="directory to create index for (current working directory by default)")
     options = parser.parse_args(args)
 
-    print CreateIndex(options.directory)
+    print(CreateIndex(options.directory))
 
 
 if __name__ == '__main__':

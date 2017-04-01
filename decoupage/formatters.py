@@ -341,9 +341,17 @@ def formatters():
         formatters[entry_point.name] = formatter
     return formatters
 
+
 def main(args=sys.argv[1:]):
+    """CLI"""
+
     for name, formatter in formatters().items():
-        print '%s%s' % (name, formatter.__doc__ and ': ' + formatter.__doc__ or '')
+        description = ''
+        if formatter.__doc__:
+            description = ': {}'.format(formatter.__doc__)
+        print ('{name}{description}'.format(name=name,
+                                            description=description))
+
 
 if __name__ == '__main__':
     main()

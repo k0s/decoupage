@@ -103,10 +103,9 @@ class Decoupage(object):
             try:
                 _cls = _format.load()
                 _instance = _cls(self, **format_args.get(_format.name, {}))
-            except Exception, e:
+            except Exception as e:
                 # record the error, but persist
-                print >> sys.stderr, "Couldn't load format: %s" % _format
-                print >> sys.stderr, e
+                sys.stderr.write("Couldn't load format: {}\n{}\n".format(_format, e))
                 continue
             self.formats[_format.name] = _instance
 
@@ -118,10 +117,9 @@ class Decoupage(object):
                 template_dir = resource_filename(formatter.module_name, 'templates')
                 if template_dir not in self.template_directories and os.path.isdir(template_dir):
                     self.template_directories.append(template_dir)
-            except Exception, e:
+            except Exception as e:
                 # record the error, but persist
-                print >> sys.stderr, "Couldn't load formatter: %s" % formatter
-                print >> sys.stderr, e
+                sys.stderr.write("Couldn't load formatter: {}\n{}\n".format(formatter, e))
                 continue
             self.formatters[formatter.name] = _formatter
 
@@ -247,9 +245,9 @@ class Decoupage(object):
         try:
             template = self.loader.load(template)
             res = template.generate(**data).render('html', doctype='html')
-        except (TemplateError, TemplateSyntaxError, TemplateNotFound), e:
+        except (TemplateError, TemplateSyntaxError, TemplateNotFound) as e:
             if local_index:
-                print repr(e)
+                print (repr(e))
                 return self.fileserver(local_index)
             raise
         finally:
