@@ -60,6 +60,7 @@ def main(args=sys.argv[1:]):
     parser.add_argument('-o', '--output', dest='output',
                         help="output to file or directory or stdout")
     parser.add_argument('--cwd', dest='cwd',
+                        action='store_true', default=False,
                         help="output to current working directory")
     options = parser.parse_args(args)
 
