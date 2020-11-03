@@ -35,7 +35,13 @@ from webob import Request, Response, exc
 from .formatters import formatters
 
 transformers = transformers()
-string = (str, unicode)
+
+try:
+    # python2
+    string = (str, unicode)
+except NameError:
+    # python3
+    string = (str,)
 
 
 class FileSorter(object):
