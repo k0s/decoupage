@@ -19,7 +19,7 @@ from collections import OrderedDict
 from contenttransformer.app import FileTypeTransformer
 from contenttransformer.app import transformers
 from datetime import datetime
-from formatters import formatters
+
 from genshi.builder import Markup
 from genshi.template import TemplateLoader
 from genshi.template.base import TemplateError
@@ -32,6 +32,7 @@ from pkg_resources import load_entry_point
 from pkg_resources import resource_filename
 from webob import Request, Response, exc
 
+from .formatters import formatters
 
 transformers = transformers()
 string = (str, unicode)
