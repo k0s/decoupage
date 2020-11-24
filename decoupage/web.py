@@ -355,7 +355,7 @@ class Decoupage(object):
         if os.path.exists(ini_path):
             _conf = ConfigMunger(ini_path).dict()
             if len(_conf) == 1:
-                conf = _conf[_conf.keys()[0]].copy()
+                conf = _conf[list(_conf.keys())[0]].copy()
 
         # global configuration
         if not conf and self.configuration and os.path.exists(self.configuration):
