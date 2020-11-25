@@ -4,7 +4,7 @@ pluggable formats for directory listings
 
 import datetime
 import PyRSS2Gen
-from utils import link
+from .utils import link
 try:
   import json as json
 except ImportError:
@@ -27,6 +27,7 @@ class JSON(object):
         f['modified'] = f['modified'].ctime()
 
     return 'application/json', json.dumps(data['files'])
+
 
 class RSS(object):
   """RSS for indices"""
