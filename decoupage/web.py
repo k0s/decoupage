@@ -353,7 +353,11 @@ class Decoupage(object):
         # local configuration
         ini_path = os.path.join(directory, 'index.ini')
         if os.path.exists(ini_path):
-            _conf = ConfigMunger(ini_path).dict()
+            try:
+                _conf = ConfigMunger(ini_path).dict()
+            except Exception as e:
+                print(f"Error reading INI {ini_path}: {e}")
+                raise
             if len(_conf) == 1:
                 conf = _conf[list(_conf.keys())[0]].copy()
 
