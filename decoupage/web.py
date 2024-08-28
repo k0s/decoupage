@@ -245,7 +245,7 @@ class Decoupage(object):
                         if template in os.listdir(_directory):
                             break
                     else:
-                        raise TemplateNotFound("template %s not found" % template)
+                        raise TemplateNotFound("template %s not found" % template, self.loader.search_path)
 
         # extend template `search_path` to include local directory
         self.loader.search_path.insert(0, directory)
